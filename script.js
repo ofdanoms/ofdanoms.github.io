@@ -26,6 +26,8 @@ function createTask(name, prior, hyper){
 				tasks[i].element.children[0].textContent = prior.replace("P"," p") + ": " + name
 				if(hyper != ""){
 					tasks[i].element.children[0].href = hyper
+				}else{
+					tasks[i].element.children[0].removeAttribute("href")
 				}
 
 				let newPrio = "lowPriority"
@@ -57,8 +59,11 @@ function createTask(name, prior, hyper){
 				textel.className = "highPriority"
 			}
 			textel.textContent = textel.className.replace("P"," p") + ": " + name
+
+			if(hyper != ""){
+				textel.href = hyper
+			}
 			
-			textel.href = hyper
 			canvas.appendChild(el)
 			el.appendChild(textel)
 
@@ -137,6 +142,23 @@ function changedPrio(){
 		}
 	}
 }
+function changedRandPrio(){
+	let prior = randomPriority.value
+	if (priority){
+		if(prior == "low priority"){
+			randomPriority.className = "lowPriority"
+		}
+		if(prior == "medium priority"){
+			randomPriority.className = "mediumPriority"
+		}
+		if(prior == "high priority"){
+			randomPriority.className = "highPriority"
+		}
+		if(prior == "any"){
+			randomPriority.className = "removed"
+		}
+	}
+}
 function pickRandomTask(prior){
 	let toPick = tasks.filter(task => task.priority == prior || prior == "any")
 
@@ -165,9 +187,9 @@ window.onload = function(){
 		document.getElementById("highPrio")
 	]
 	changedPrio()
+	changedRandPrio()
 
 	let cookies = localStorage.getItem("tasks")
-
 	if(cookies != ""){
 		let json = JSON.parse(cookies)
 		let savedTasks = json.tasks

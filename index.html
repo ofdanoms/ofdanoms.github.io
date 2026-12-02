@@ -16,8 +16,7 @@
 				border-bottom-style: solid;
 				border-bottom-width: 3px;
 			}
-
-			.lowPriority {
+			.lowPriority{
 				background: rgba(224, 255, 214)
 			}
 			.mediumPriority {
@@ -48,7 +47,7 @@
 			<button onclick="createTask(taskName.value, priority.value, hyperlink.value)" id="createTask" style="background: orange; border-color: darkorange;">Create Task</button>
 			<a>Hyperlink: <input id="hyperlink" style="background: lightblue; border-color: lightblue"></input></a>
 			<a>Pick random task of priority: </a>
-			<select id="randomPriority">
+			<select id="randomPriority" onchange="changedRandPrio()">
 				<option value="low priority" class="lowPriority">Low Priority</option>
 				<option value="medium priority" class="mediumPriority">Medium Priority</option>
 				<option value="high priority" class="highPriority" selected>High Priority</option>
