@@ -1,7 +1,22 @@
-let canvas = null
+/**
+ * @type {HTMLDivElement}
+ */
+let TaskList = null //btw it was meant to be a TaskList originally then i got lazy
+/**
+ * @type {HTMLInputElement}
+ */
 let taskName = null
+/**
+ * @type {HTMLSelectElement}
+ */
 let priority = null
+/**
+ * @type {HTMLInputElement}
+ */
 let hyperlink = null
+/**
+ * @type {HTMLSelectElement}
+ */
 let randomPriority = null
 
 let emptyTaskMsgs = []
@@ -12,7 +27,7 @@ let counts = [0,0,0]
 let tasks = []
 
 function createTask(name, prior, hyper){
-	if(canvas && taskName && priority){
+	if(TaskList && taskName && priority){
 		console.log("creating task...",name,", ",prior)
 		let alreadyExists = false
 		let localCounts = [0,0,0]
@@ -64,7 +79,7 @@ function createTask(name, prior, hyper){
 				textel.href = hyper
 			}
 			
-			canvas.appendChild(el)
+			TaskList.appendChild(el)
 			el.appendChild(textel)
 
 		}else{
@@ -175,7 +190,7 @@ function pickRandomTask(prior){
 }
 
 window.onload = function(){
-	canvas = document.getElementById("tasks")
+	TaskList = document.getElementById("tasks")
 	taskName = document.getElementById("taskName")
 	priority = document.getElementById("priority")
 	hyperlink = document.getElementById("hyperlink")
