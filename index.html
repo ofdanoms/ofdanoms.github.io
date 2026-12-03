@@ -31,8 +31,36 @@
 			.any {
 				background: white
 			}
+
+
+            #tasksDarkmode {
+                background: rgb(0,0,0);
+            }
+            #bodyDarkmode {
+                background: rgb(36, 36, 36);
+            }
+            .lowPriorityDarkmode{
+				background: rgb(28, 62, 17)
+			}
+			.mediumPriorityDarkmode {
+				background: rgb(89, 74, 46)
+			}
+			.highPriorityDarkmode {
+				background: rgb(66, 32, 32)
+			}
+			.removedDarkmode {
+				background: rgb(139, 139, 139)
+			}
+			.anyDarkmode {
+				background: rgb(139, 139, 139)
+			}
+			#darkModeToggle {
+				background: rgb(27, 27, 27);
+				border-color: rgb(134, 134, 134);
+				color: white;
+			}
 		</style>
-		<script src="script.js"></script>
+		<script src="index.js"></script>
 	</head>
 	<body id = "body">
 		<div id="topBar">
@@ -53,7 +81,8 @@
 				<option value="high priority" class="highPriority" selected>High Priority</option>
 				<option value="any" class="any">Any Priority</option>
 			</select>
-			<button onclick="pickRandomTask(randomPriority.value)" style="background: lightgreen; border-color: darkgreen;">Pick Random Task</button><br>
+			<button onclick="pickRandomTask(randomPriority.value)" style="background: lightgreen; border-color: darkgreen;">Pick Random Task</button>
+			<button onclick="toggleDarkMode()" id="darkModeToggle">Toggle Dark Mode</button><br>
 		</div>
 		<div id="tasks">
 			<div class="lowPriority">
