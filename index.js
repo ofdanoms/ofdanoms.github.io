@@ -19,6 +19,9 @@ let hyperlink = null
  */
 let randomPriority = null
 
+/**
+ * @type {HTMLAnchorElement[]}
+ */
 let emptyTaskMsgs = []
 let counts = [0,0,0]
 /**
@@ -196,7 +199,7 @@ function toggleDarkMode(){
 		document.getElementsByClassName("highPriority")
 	]
 	if(body.id == "bodyDarkmode"){
-		body.id = ""
+		body.id = "body"
 	}else{
 		body.id = "bodyDarkmode"
 	}
@@ -204,8 +207,10 @@ function toggleDarkMode(){
 		let toChange = tasks2change[i].item(i)
 		if(toChange.className == "lowPriority" || toChange.className == "mediumPriority" || toChange.className == "highPriority"){
 			toChange.className = toChange.className + "Darkmode"
+			toChange.children[0].className = toChange.children[0].className + "Darkmode"
 		}else{
 			toChange.className = toChange.className.replace("Darkmode","")
+			toChange.children[0].className = toChange.children[0].className.replace("Darkmode","")
 		}
 	}
 }
